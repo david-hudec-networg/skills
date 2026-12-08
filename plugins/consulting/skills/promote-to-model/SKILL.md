@@ -59,8 +59,12 @@ scaffolds a NEW document only; extending one is a manual edit.
    actors; records and documents entities; activities processes with steps;
    measurements metrics. On an ambiguous name the source's verb decides
    ("maintains the checklist" → entity, "runs the checklist" → process); still
-   ambiguous → ask, don't guess. Write into the document for the type, never a
-   new file named after the capability.
+   ambiguous → ask, don't guess. Write into the document for the type, or its
+   business domain's file once the type is split, never a new file named after
+   the capability; the glossary and the strategy stay one file each. A process
+   is the exception: the first goes into `process.ubml.yaml`, each further one
+   into a file named for it (`ubml add process <name>`). A process's links go
+   into its process file, or, kept apart from it, into `<name>.links.ubml.yaml`.
 4. **Allocate every ID with `ubml nextid`.** Two passes running at once each see
    a workspace without the other's uncommitted work and allocate the same id, so
    sequence a split promotion: actors and entities commit before anything
@@ -117,7 +121,8 @@ branches, splitting makes the common case harder to read to tidy the rare one,
 and every later change to the tail has to be made in every copy.
 
 Split on a second real ending, a subprocess that genuinely runs for unrelated
-callers, or a file grown past reading. An abort is an exit in `endsWith`, not a
+callers, or a process grown past one reading; what splits off is a process of
+its own, in a file named for it. An abort is an exit in `endsWith`, not a
 separate outcome.
 
 ## Use cases

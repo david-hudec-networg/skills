@@ -76,11 +76,17 @@ the only way you run the validator: those warnings are the audit in step 4.
   a sound one. `reviewStatus: accepted` says a human agreed with the modelling;
   `derivedFrom` pointing at a `proposed` insight says the claim underneath was
   never confirmed. Both have to hold.
-- Files are named for the document type, not the subject - splitting by subject
-  fragments the workspace by the accident of which subject arrived first. Where
-  a type requires a prefix segment (`*.glossary.ubml.yaml` and others - ask the
-  CLI rather than guessing), use a word describing the document:
-  `business-terms.glossary.ubml.yaml`, not `returns-handling.glossary.ubml.yaml`.
+- A workspace starts with one file per document type, as `ubml init` writes
+  them, each named for its type but the workspace file, which carries the
+  workspace's name. Each further process gets a file of its own, named for
+  it (`order-fulfillment.process.ubml.yaml`), and the links kept apart from it
+  follow it (`order-fulfillment.links.ubml.yaml`). Any other model file that
+  grows too big to read in one go is split by business domain
+  (`billing.entities.ubml.yaml`), never by sprint, source or system: a split by
+  subject fragments the workspace by the accident of which subject arrived
+  first. Sources and insights stay one file each and carry their topic in
+  `tags`, so a topic prefix on the file only guarantees a second place to look;
+  the glossary and the strategy stay one file each too.
 - No silent fixes: never delete an element or reference to make validation pass;
   surface the conflict instead.
 - Unreferenced-element warnings alone do not block, but each must be
