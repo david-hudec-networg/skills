@@ -32,10 +32,18 @@ manual edit.
 ## Sequence
 
 1. **Frame the workspace.** One workspace document per directory; if two exist,
-   ask which is canonical. Name files for the document type, never the subject:
-   `insights.ubml.yaml`, not `billing.insights.ubml.yaml`. Elements already
-   carry a name and description, so a subject prefix only guarantees a second
-   place to look.
+   ask which is canonical. A workspace starts with one file per document type,
+   as `ubml init` writes them, each named for its type but the workspace file,
+   which carries the workspace's name. Sources and insights stay one file each,
+   however large: `insights.ubml.yaml`, not
+   `billing.insights.ubml.yaml`. Each source and insight carries its topic in
+   `tags`, which `ubml show --tag` lists, so a topic prefix on the file only
+   guarantees a second place to look. Each further process gets a file of its
+   own, named for it (`order-fulfillment.process.ubml.yaml`), and the links kept
+   apart from it follow it (`order-fulfillment.links.ubml.yaml`). The glossary
+   and the strategy stay one file each. Any other model file that grows too big
+   to read in one go is split by business domain (`billing.entities.ubml.yaml`),
+   never by sprint, source, system or whatever subject arrived first.
 
 2. **Register the source before reading it for meaning.** `SR#####` with name,
    type, date, participants and a `file` pointer to where the artefact lives.
