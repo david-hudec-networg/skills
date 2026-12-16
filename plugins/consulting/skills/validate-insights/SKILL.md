@@ -169,6 +169,24 @@ a claim, and a claim needs evidence: ask where it came from and register that
 first, even if it is a corridor conversation with a named person on a date. An
 unsourced claim sitting among sourced ones reads as sourced.
 
+## When the walk cannot cover everything, settle the key claims
+
+A backfill - months of sources registered in one go - can hold more claims than
+anyone will ever walk, and a reviewer may only have one sitting. Leaving claims
+`proposed` is allowed. Ending with none of a source's claims settled is not:
+before the reviewer goes, push for the key ones.
+
+Pick them per source and walk them first, one per turn as always: five to start
+with, three for a short source, up to ten for a long or decision-heavy one. Key
+means what later work will rest on - a decision, a constraint, a figure, a claim
+that contradicts or replaces one already settled - not what is easiest to
+confirm. Say why each made the cut, so the reviewer can swap one out. `walk next`
+goes in the order the material was produced, not by weight: show each claim
+beside its passage from `ubml walk context <id>`, and record it with `walk set`.
+
+What stays `proposed` is a lead, not evidence. An element resting on it still
+waits for the walk before it is accepted.
+
 ## Commit and push after every source
 
 Not at the end of the walk. A source is the natural unit: finish it, record the
@@ -193,4 +211,5 @@ editing YAML while thinking about something else.
   silently point elsewhere. Gaps and out-of-order IDs are correct.
 - Record the outcome as you go. A walk interrupted halfway must leave the
   workspace consistent with how far it got.
-- Finish with what is still `proposed`, named, not counted.
+- Finish with what is still `proposed`, named, not counted; where a backfill
+  leaves too much to list, name the sources it sits in.
