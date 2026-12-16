@@ -116,7 +116,9 @@ manual edit.
    no insight states.
 
 9. **Hand off.** `validate-insights` confirms, `promote-to-model` models,
-   nothing commits without `validate-model`.
+   nothing commits without `validate-model`. When nobody will walk it all - a
+   backfill, a short sitting - ask for each source's key claims before stopping;
+   `validate-insights` says which.
 
 ## Invariants
 
